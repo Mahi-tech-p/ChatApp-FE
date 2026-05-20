@@ -8,6 +8,7 @@ import {
   EyeOff,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import axiosInstance from "../../api/axios";
 
 const RegisterForm = () => {
   const [showPassword, setShowPassword] =
@@ -35,11 +36,18 @@ const RegisterForm = () => {
     });
   };
 
-  const handleSubmit = (
+  const handleSubmit = async(
     e: React.FormEvent
   ) => {
     e.preventDefault();
-
+    try {
+      const response = await axiosInstance.post("auth/register", formData);
+      if (response.status === 201) {
+        navigate("/login");
+      }
+    } catch (error) {
+      console.log(error);
+    }
     console.log(formData);
   };
 
